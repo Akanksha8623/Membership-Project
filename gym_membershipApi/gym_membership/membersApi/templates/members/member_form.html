@@ -1,0 +1,30 @@
+{% extends "members/base.html" %}
+
+{% block title %}{% if object %}Edit Member{% else %}Add Member{% endif %}{% endblock %}
+
+{% block content %}
+    <div class="card shadow-sm mx-auto" style="max-width: 640px;">
+        <div class="card-header bg-white">
+            <h1 class="h3 mb-0">{% if object %}Edit Member{% else %}Add Member{% endif %}</h1>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <div class="alert alert-danger">{{ error }}</div>
+                {% endfor %}
+                <button class="btn btn-success" type="submit">Save Member</button>
+                <a class="btn btn-outline-secondary" href="{% url 'member_list' %}">Cancel</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}
