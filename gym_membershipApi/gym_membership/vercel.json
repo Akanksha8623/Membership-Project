@@ -1,15 +1,16 @@
+
 {
   "version": 2,
   "builds": [
     {
-      "src": "employee_api/wsgi.py",
+      "src": "gym_membership/wsgi.py",
       "use": "@vercel/python"
     }
   ],
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "employee_api/wsgi.py"
+      "dest": "gym_membership/wsgi.py"
     }
   ]
 }
